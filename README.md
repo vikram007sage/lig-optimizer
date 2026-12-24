@@ -47,3 +47,8 @@ python benchmark_bo_vs_grid.py
 ```
 
 [Using the optimizer and resuming a session](GUIDE.md)
+
+
+## Release checks
+
+Run `python -m unittest test_plan` to validate input handling and a simulated fit. Include `vercel.json` at the deployment root. The optimizer can reach its model bounds on sparse data. Suggested points are simulated candidates for evaluation, never machine instructions.

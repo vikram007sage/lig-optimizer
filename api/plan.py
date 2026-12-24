@@ -15,6 +15,8 @@ def plan(rows):
         raise ValueError("Enter 2 to 60 rows.")
     values=[]
     for row in rows:
+        if not isinstance(row,(list,tuple)) or len(row)!=3 or any(type(n) not in (float,int) for n in row):
+            raise ValueError("Each reading needs three numbers.")
         p,s,y=map(float,row)
         if not (5<=p<=50 and 1000<=s<=10000 and math.isfinite(y) and 0<y<=1e9):
             raise ValueError("Check the model bounds and positive resistance values.")
@@ -41,6 +43,7 @@ class handler(BaseHTTPRequestHandler):
             status,data=422,{"error":"Could not fit the model. Check your data and try different readings."}
         self.send_response(status)
         self.send_header('Content-Type','application/json')
+        self.send_header('X-Content-Type-Options','nosniff')
         self.send_header('Cache-Control','no-store')
         self.end_headers()
         self.wfile.write(json.dumps(data).encode())
