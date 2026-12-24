@@ -1,8 +1,10 @@
 # LIG Optimizer
 
-[Explore the paired runs](https://lig-aryanrajak.vercel.app/) · Aryan Rajak
+[Try the optimizer](https://lig-aryanrajak.vercel.app/#planner) · [Read the lab notes](https://lig-aryanrajak.vercel.app/)
 
-A researcher switching materials needs to decide whether to reuse previous laser trials. I built a batch optimizer and compared both starting strategies. Try a stricter target of 18.5 Ω/sq and switch the budget from 15 to 30 trials. Check whether the same conclusion holds across seeds.
+I built this to choose laser power and scan speed while developing a laser-induced graphene sensor. Sheet resistance is the measurement the optimizer uses. Sensitivity, stability and repeatability still require lab tests.
+
+The original Streamlit project used a Supabase deployment for a shared experiment library. That service is offline. The included Streamlit version saves local material files. The web planner handles a single submitted batch. The paired simulations test whether prior readings help on another material.
 
 Choose a batch of laser power and scan speed settings to test on a substrate. The notebook proposes settings and records resistance readings. The two included sessions and the benchmark are **simulated**. Physical trial savings and lab performance have yet to be established.
 

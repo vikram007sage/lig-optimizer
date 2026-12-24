@@ -1,23 +1,20 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Laser settings · A paired LIG simulation</title><link rel="stylesheet" href="paper.css">
+<title>LIG · Finding laser settings for a sensor</title><link rel="stylesheet" href="paper.css">
 <style>body{--ink:#14292f;--paper:#f4f8f6;--accent:#006661;--tint:#dceee9}h1,h2{font-family:Manrope,Arial;font-weight:650;letter-spacing:-.06em;line-height:1.1}h1{font-size:clamp(42px,5.3vw,72px)}h2{font-size:clamp(30px,3.4vw,46px)}.instrument{background:#102a2e;color:white;padding:22px;border-radius:5px}.instrument small{color:#9be8d3}.instrument svg{width:100%;display:block}.reading{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}.reading div{padding:20px;background:white;border-left:4px solid #057a71}.reading div+div{border-color:#c35b28}.reading b{display:block;font:clamp(24px,3vw,44px) Consolas,monospace;letter-spacing:-.05em}input{accent-color:#006661}select{font-size:14px}nav strong{font-family:Consolas,monospace}thead th{text-align:right}td,th{text-align:right}td:first-child,th:first-child{text-align:left}@media(max-width:580px){.reading div{padding:10px}.reading{font-size:13px}.instrument{padding:15px}td,th{font-size:12px}}@media print{h1{font-size:30pt}.reading b{font-size:22pt}.reading div{padding:10px}.instrument{padding:14px}.instrument svg{max-height:220px}}</style>
-<nav><strong>LIG / LAB 01</strong><a href="https://github.com/vikram007sage/lig-optimizer">Code ↗</a><a href="results.csv">Run data ↓</a><a href="report.pdf">Report ↓</a></nav>
-<main><header><div><small>Laser-induced graphene &nbsp; · &nbsp; Simulation</small><h1>Can one material teach us about another?</h1><p>A lab switching materials has to decide which laser settings to try first. I built an optimizer to choose the next batch, then tested whether using past runs gets a new material to 21.5 Ω/sq sooner.</p><p class="noprint"><a href="#planner">Try the optimizer with your readings ↓</a></p><p class="caption">Aryan Rajak &nbsp; / &nbsp; Biotechnology &amp; Biochemical Engineering, IIT Kharagpur</p></div>
+<nav><a href="https://aryan-rajak-product.vercel.app/#work">← Aryan Rajak</a><a href="https://github.com/vikram007sage/lig-optimizer">Code ↗</a><a href="results.csv">Run data ↓</a><a href="report.pdf">Report ↓</a></nav>
+<main><header><div><small>Laser-induced graphene / Lab notebook</small><h1>How fast should the laser move?</h1><p>I was making a laser-induced graphene (LIG) sensor. For each material I needed to choose two settings, laser power and scan speed. Testing every combination would use up samples and lab time.</p><p>I built a Streamlit app that takes the resistance I measured and suggests what to try next. Lower sheet resistance was my first screening measure. I still needed to test the sensor’s sensitivity and stability.</p><p class="noprint"><a href="#planner">Try the optimizer with your readings ↓</a></p><p class="caption">Aryan Rajak &nbsp; / &nbsp; Biotechnology &amp; Biochemical Engineering, IIT Kharagpur</p></div>
 <figure><div class="instrument"><small id="chartname">Laser settings · cold start</small><svg viewBox="0 0 420 320" id="chart" role="img" aria-label="Simulation points by laser power and scan speed"></svg><div class="row noprint"><select id="seed" style="background:white;color:#14292f" aria-label="Simulation seed"></select><select id="method" style="background:white;color:#14292f" aria-label="Method"><option value="cold">Cold start</option><option value="transfer">Transfer</option></select></div></div><figcaption>Each dot represents a simulated trial. Mint dots meet the target. The orange region marks excluded settings in this model.</figcaption></figure></header>
-<section><small>01 / Paired results</small><h2>At 21.5 Ω/sq, both methods succeeded by batch two.</h2>
-<p>For every seed, I gave the two methods identical starting points and the same noise sequence. Only the transfer model saw the earlier substrate data.</p>
-<div class="row noprint" style="margin-top:24px"><label>Target Ω/sq <select id="target"><option>18.5</option><option>19</option><option>20</option><option selected>21.5</option><option>23</option></select></label><label for="budget">Target trials &nbsp; <output id="count">30</output></label><input type="range" id="budget" min="15" max="60" step="15" value="30"></div>
-<div class="reading" id="scores" aria-live="polite"></div>
-<p class="caption">Try 18.5 Ω/sq and change the trial budget. The chart and counts above use your target. The reference table below uses 21.5 Ω/sq. Median of the best simulated reading per run. Each group contains 12 runs. The trial budget excludes 60 prior trials on the 69% carbon source material.</p>
-<table><thead><tr><th>Trials on 61% carbon</th><th>Cold Ω/sq</th><th>Transfer Ω/sq</th><th>Runs at target<br>cold / transfer</th></tr></thead><tbody id="table"></tbody></table></section>
-<section class="noprint" id="planner"><small>TRY THE PYTHON OPTIMIZER</small>
+<section><small>My original plan</small><h2>Could the next person start with my readings?</h2>
+<p>I wanted each person using the app to add their material, settings and measurements to a shared Supabase database. The next person trying a similar material could use those runs as a starting point.</p>
+<p>That database is offline. The <a href="https://github.com/vikram007sage/lig-optimizer/blob/main/app.py">Streamlit version</a> now saves material records locally. This web tool sends the rows you enter to a Python model for one calculation. It doesn’t add them to a shared library.</p></section>
+<section class="noprint" id="planner"><small>Interactive optimizer / Python</small>
 <h2>Which settings would the model try next?</h2>
-<p>Start with a simulated batch or paste your own non-confidential readings. The server fits a Gaussian process to log resistance. Expected improvement balances areas with promising values against areas with less data.</p>
+<p>Load the example, then click “Suggest next trials”. You can replace the example with your own non-confidential rows from a single material. After measuring another sample, append its row and run again. The server fits a Gaussian process to log resistance. Expected improvement balances areas with promising values against areas with less data.</p>
 <p class="caption">Simulation only. The model has no knowledge of your equipment, materials or operating limits. Do not use these candidates as machine instructions.</p>
 <label for="measure">One row per trial · power (5–50 W), scan speed (1,000–10,000 mm/min), resistance (positive Ω/sq)</label>
 <textarea id="measure" rows="6" style="width:100%;padding:12px;margin:12px 0;font:14px/1.5 monospace;box-sizing:border-box" placeholder="Enter 2–60 comma-separated rows"></textarea>
-<div class="row"><button id="loadData" class="btn">Load 15 simulated trials</button><button class="btn" id="plan">Fit &amp; propose three points</button></div>
-<p id="prediction" role="status"></p><a hidden id="outFile" download="candidates.csv">Download model candidates ↓</a>
+<div class="row"><button id="loadData" class="btn">Load 15 simulated trials</button><button class="btn" id="plan">Suggest next trials</button></div>
+<p id="prediction" role="status"></p><div id="trialTable"></div><a hidden id="outFile" download="candidates.csv">Download model candidates ↓</a>
 <details><summary>Read the model call</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">model = LIGOptimizer(base_noise=.05)
 model.fit(values)
 points = model.suggest_batch(n=3, constraints=rules)</pre><a href="https://github.com/vikram007sage/lig-optimizer/blob/main/api/plan.py">Open endpoint source ↗</a></details>
@@ -25,7 +22,7 @@ points = model.suggest_batch(n=3, constraints=rules)</pre><a href="https://githu
 window.addEventListener('DOMContentLoaded',()=>{
  const el=id=>document.getElementById(id)
  let epoch=0
- const reset=()=>{epoch++;el('plan').disabled=false;el('prediction').textContent='';el('outFile').hidden=true}
+ const reset=()=>{epoch++;el('trialTable').replaceChildren();el('plan').disabled=false;el('prediction').textContent='';el('outFile').hidden=true}
  el('measure').oninput=reset
  el('loadData').onclick=()=>{reset();el('measure').value=runs[el('seed').selectedIndex].cold.slice(0,15).map(r=>r.join(',')).join('\n')}
  el('plan').onclick=async()=>{
@@ -39,7 +36,13 @@ window.addEventListener('DOMContentLoaded',()=>{
    const x=await r.json()
    if(id!==epoch)return
    if(x.error){out.textContent=x.error;return}
-   out.textContent='Best input reading '+x.best+' Ω/sq. Simulated candidates (W, mm/min) · '+x.points.map(row=>row.join(', ')).join('   /   ')
+   out.textContent='Best input reading '+x.best+' Ω/sq. Three simulated trials to evaluate next.'
+   const table=document.createElement('table')
+   for(const row of [['Trial','Power (W)','Speed (mm/min)'],...x.points.map((v,i)=>[i+1,...v])]){
+    const tr=table.insertRow()
+    for(const v of row)tr.insertCell().textContent=v
+   }
+   el('trialTable').replaceChildren(table)
    el('outFile').href='data:text/csv;charset=utf-8,'+encodeURIComponent(['power_W,speed_mm_min',...x.points.map(row=>row.join(','))].join('\n'))
    el('outFile').hidden=false
   }catch(e){if(id===epoch)out.textContent='Model unavailable. Please try again.'}
@@ -47,6 +50,14 @@ window.addEventListener('DOMContentLoaded',()=>{
  }
 })
 </script></section>
+
+<section><small>Simulation / the dots in the chart</small><h2>Would sharing actually save trials?</h2><p>I compared starting from scratch with borrowing 60 readings from a simulated second material. Each pair starts with the same 15 trials on the new material. Try lowering the target below 21.5 Ω/sq to see where their paths diverge.</p></section>
+<section><small>01 / Paired results</small><h2>At 21.5 Ω/sq, both methods succeeded by batch two.</h2>
+<p>For every seed, I gave the two methods identical starting points and the same noise sequence. Only the transfer model saw the earlier substrate data.</p>
+<div class="row noprint" style="margin-top:24px"><label>Target Ω/sq <select id="target"><option>18.5</option><option>19</option><option>20</option><option selected>21.5</option><option>23</option></select></label><label for="budget">Target trials &nbsp; <output id="count">30</output></label><input type="range" id="budget" min="15" max="60" step="15" value="30"></div>
+<div class="reading" id="scores" aria-live="polite"></div>
+<p class="caption">Try 18.5 Ω/sq and change the trial budget. The chart and counts above use your target. The reference table below uses 21.5 Ω/sq. Median of the best simulated reading per run. Each group contains 12 runs. The trial budget excludes 60 prior trials on the 69% carbon source material.</p>
+<table><thead><tr><th>Trials on 61% carbon</th><th>Cold Ω/sq</th><th>Transfer Ω/sq</th><th>Runs at target<br>cold / transfer</th></tr></thead><tbody id="table"></tbody></table></section>
 <section class="newpage"><small>02 / Method</small><h2>What happens between batches?</h2>
 <div class="three"><div><strong>01</strong><h3>Cover the search space</h3><p>Start with 15 laser settings using Latin hypercube sampling over power and log speed. Apply the same exclusion rules to both methods.</p></div><div><strong>02</strong><h3>Estimate the response</h3><p>Fit a Matérn Gaussian process to log resistance. For transfer, prior observations get less influence as the carbon contents diverge.</p></div><div><strong>03</strong><h3>Pick 15 more points</h3><p>Choose a point by expected improvement. Temporarily treat its predicted mean as an observation to choose the next point. Refit on the simulated measurements after each batch.</p></div></div>
 <p class="caption">The Kriging Believer approach lets the tool propose a whole batch before new values arrive. No laboratory settings are recommended for physical use by this report.</p></section>
