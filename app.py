@@ -9,6 +9,8 @@ Requirements:
 """
 
 import hashlib
+import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -176,28 +178,32 @@ with st.sidebar:
 # Landing page (no material selected)
 # =============================================================================
 if st.session_state.material_id is None:
-    st.title("⚡ LIG Sensor Optimizer")
-    st.markdown("""
-    **Bayesian Optimization for Laser Induced Graphene sensor fabrication.**
-    Finds the optimal *laser power* and *scanning speed* to **minimize resistance**,
-    using as few physical experiments as possible.
-
-    ### Workflow
-    | Step | What happens |
-    |------|-------------|
-    | 1 | Create a material in the sidebar (name + carbon %) |
-    | 2 | **Batch 1 — LHS** : 15 combinations covering the full space intelligently |
-    | 3 | Test each combo on your machine, enter resistance values |
-    | 4 | **BO Batch** : GP model suggests the next 15 most promising points |
-    | 5 | Repeat until convergence, then read off optimal parameters |
-
-    **Transfer learning** automatically re-uses data from similar materials
-    (matched by carbon content), so each new material converges faster.
-    """)
+    st.title("Laser fabrication notebook")
+    st.caption("Choose a material to plan the next batch or compare two simulated runs below.")
+    paired = Path(__file__).parent / "data/paired_simulation.json"
+    if paired.exists():
+        pairs = json.loads(paired.read_text())
+        st.subheader("Does prior data save experiments?")
+        st.caption("Simulation only · 61% carbon substrate · paired starting points and noise · transfer uses 60 earlier simulations on 69% carbon.")
+        budget = st.select_slider("Target substrate trials", [15,30,45,60], value=30)
+        target = st.number_input("Resistance target (Ω/sq)", min_value=0.1, value=21.5, step=0.1)
+        cols = st.columns(2)
+        curves = {}
+        for name,col in zip(["cold","transfer"],cols):
+            curves[name] = np.minimum.accumulate(np.array([run[name] for run in pairs])[:,:,2],axis=1)
+            current = curves[name][:,budget-1]
+            col.metric("Cold start" if name=="cold" else "With transfer",f"{np.median(current):.2f} Ω/sq")
+            col.caption(f"Median best · {sum(current <= target)} of {len(pairs)} runs reached target")
+        st.line_chart(pd.DataFrame({k:np.median(v,axis=0) for k,v in curves.items()},index=range(1,61)),y_label="Median best Ω/sq",x_label="Trial")
+        with st.expander("Inspect individual runs"):
+            st.dataframe(pd.DataFrame({"Seed":[r["seed"] for r in pairs],**{k:v[:,budget-1] for k,v in curves.items()}}))
+    with st.expander("How to plan an experiment"):
+        st.write("Create a material, define constraints, then enter results for each suggested batch. Transfer is optional and may not improve your results.")
 
     if materials:
         st.markdown("---")
         st.subheader("Saved materials")
+        st.caption("The included Kapton and Cork-Lignin sessions contain simulated results.")
         df_m = pd.DataFrame(materials)[
             ["name","carbon_content","n_complete","best_R","n_batches","created_at"]
         ]
@@ -222,6 +228,8 @@ else:
 
     # ── Page header ───────────────────────────────────────────────────────────
     st.markdown(f"## {mat_data['name']}")
+    if st.session_state.material_id in {"mat_20261224_003244_d24b39","mat_20261224_003240_d5d332"}:
+        st.warning("Demo material · simulated measurements")
     h1, h2, h3, h4 = st.columns(4)
     h1.metric("Carbon content",  f"{mat_data['carbon_content']}%")
     h2.metric("Experiments done", len(all_exps))
@@ -232,7 +240,7 @@ else:
     st.markdown("---")
 
     # ── Tabs ──────────────────────────────────────────────────────────────────
-    tab_opt, tab_plots, tab_results = st.tabs(["🔬 Optimize", "📊 Plots", "🏆 Results"])
+    tab_opt, tab_plots, tab_results = st.tabs(["Plan batch", "Explore settings", "Results"])
 
     # =========================================================================
     # TAB 1 — OPTIMIZE

@@ -116,7 +116,7 @@ def list_materials() -> list:
     """
     _ensure_dir()
     results = []
-    for p in sorted(DATA_DIR.glob("*.json"), reverse=True):
+    for p in sorted(DATA_DIR.glob("mat_*.json"), reverse=True):
         try:
             with open(p) as fh:
                 d = json.load(fh)

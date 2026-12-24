@@ -1,0 +1,402 @@
+{
+  "material_id": "mat_20261224_003240_d5d332",
+  "name": "Polyimide-Kapton-HN (69% C)",
+  "carbon_content": 69.0,
+  "created_at": "2026-12-24T00:32:40.714392",
+  "batches": [
+    {
+      "batch_number": 1,
+      "type": "lhs",
+      "created_at": "2026-12-24T00:32:40.742354",
+      "points": [
+        {
+          "power": 20.2,
+          "speed": 1607,
+          "resistance": 112.74,
+          "timestamp": "2026-12-24T00:32:40.759080"
+        },
+        {
+          "power": 41.4,
+          "speed": 8179,
+          "resistance": 943.74,
+          "timestamp": "2026-12-24T00:32:40.772898"
+        },
+        {
+          "power": 17.1,
+          "speed": 6142,
+          "resistance": 111.5,
+          "timestamp": "2026-12-24T00:32:40.788682"
+        },
+        {
+          "power": 14.0,
+          "speed": 2238,
+          "resistance": 179.42,
+          "timestamp": "2026-12-24T00:32:40.799881"
+        },
+        {
+          "power": 7.5,
+          "speed": 2031,
+          "resistance": 2031.24,
+          "timestamp": "2026-12-24T00:32:40.812831"
+        },
+        {
+          "power": 27.3,
+          "speed": 3324,
+          "resistance": 18.67,
+          "timestamp": "2026-12-24T00:32:40.827598"
+        },
+        {
+          "power": 40.3,
+          "speed": 2540,
+          "resistance": 235.18,
+          "timestamp": "2026-12-24T00:32:40.843630"
+        },
+        {
+          "power": 30.6,
+          "speed": 1152,
+          "resistance": 376.54,
+          "timestamp": "2026-12-24T00:32:40.859252"
+        },
+        {
+          "power": 23.2,
+          "speed": 3972,
+          "resistance": 22.47,
+          "timestamp": "2026-12-24T00:32:40.875136"
+        },
+        {
+          "power": 8.8,
+          "speed": 1257,
+          "resistance": 3397.05,
+          "timestamp": "2026-12-24T00:32:40.889808"
+        },
+        {
+          "power": 21.9,
+          "speed": 8927,
+          "resistance": 167.12,
+          "timestamp": "2026-12-24T00:32:40.905866"
+        },
+        {
+          "power": 32.6,
+          "speed": 6455,
+          "resistance": 63.01,
+          "timestamp": "2026-12-24T00:32:40.919852"
+        },
+        {
+          "power": 37.8,
+          "speed": 4247,
+          "resistance": 88.35,
+          "timestamp": "2026-12-24T00:32:40.936498"
+        },
+        {
+          "power": 13.6,
+          "speed": 4967,
+          "resistance": 184.08,
+          "timestamp": "2026-12-24T00:32:40.951193"
+        },
+        {
+          "power": 47.8,
+          "speed": 8877,
+          "resistance": 3557.74,
+          "timestamp": "2026-12-24T00:32:40.968604"
+        }
+      ]
+    },
+    {
+      "batch_number": 2,
+      "type": "bo",
+      "created_at": "2026-12-24T00:32:42.058381",
+      "points": [
+        {
+          "power": 27.3,
+          "speed": 3952,
+          "resistance": 19.22,
+          "timestamp": "2026-12-24T00:32:42.073349"
+        },
+        {
+          "power": 26.3,
+          "speed": 3266,
+          "resistance": 19.75,
+          "timestamp": "2026-12-24T00:32:42.089575"
+        },
+        {
+          "power": 28.0,
+          "speed": 4021,
+          "resistance": 19.66,
+          "timestamp": "2026-12-24T00:32:42.105840"
+        },
+        {
+          "power": 26.7,
+          "speed": 3314,
+          "resistance": 20.02,
+          "timestamp": "2026-12-24T00:32:42.120638"
+        },
+        {
+          "power": 26.7,
+          "speed": 4143,
+          "resistance": 20.18,
+          "timestamp": "2026-12-24T00:32:42.133911"
+        },
+        {
+          "power": 27.6,
+          "speed": 3422,
+          "resistance": 19.41,
+          "timestamp": "2026-12-24T00:32:42.150967"
+        },
+        {
+          "power": 25.6,
+          "speed": 3691,
+          "resistance": 18.99,
+          "timestamp": "2026-12-24T00:32:42.167442"
+        },
+        {
+          "power": 28.2,
+          "speed": 3601,
+          "resistance": 20.72,
+          "timestamp": "2026-12-24T00:32:42.183279"
+        },
+        {
+          "power": 25.4,
+          "speed": 3358,
+          "resistance": 19.48,
+          "timestamp": "2026-12-24T00:32:42.200244"
+        },
+        {
+          "power": 26.9,
+          "speed": 3955,
+          "resistance": 19.42,
+          "timestamp": "2026-12-24T00:32:42.221992"
+        },
+        {
+          "power": 27.1,
+          "speed": 3249,
+          "resistance": 19.38,
+          "timestamp": "2026-12-24T00:32:42.240168"
+        },
+        {
+          "power": 26.6,
+          "speed": 3912,
+          "resistance": 19.96,
+          "timestamp": "2026-12-24T00:32:42.257547"
+        },
+        {
+          "power": 28.1,
+          "speed": 3320,
+          "resistance": 20.25,
+          "timestamp": "2026-12-24T00:32:42.272523"
+        },
+        {
+          "power": 26.9,
+          "speed": 4048,
+          "resistance": 20.24,
+          "timestamp": "2026-12-24T00:32:42.289430"
+        },
+        {
+          "power": 25.0,
+          "speed": 3341,
+          "resistance": 20.14,
+          "timestamp": "2026-12-24T00:32:42.305219"
+        }
+      ]
+    },
+    {
+      "batch_number": 3,
+      "type": "bo",
+      "created_at": "2026-12-24T00:32:43.212565",
+      "points": [
+        {
+          "power": 16.7,
+          "speed": 9937,
+          "resistance": 699.42,
+          "timestamp": "2026-12-24T00:32:43.232140"
+        },
+        {
+          "power": 24.6,
+          "speed": 3347,
+          "resistance": 19.86,
+          "timestamp": "2026-12-24T00:32:43.248255"
+        },
+        {
+          "power": 28.3,
+          "speed": 3348,
+          "resistance": 19.75,
+          "timestamp": "2026-12-24T00:32:43.265341"
+        },
+        {
+          "power": 26.1,
+          "speed": 3860,
+          "resistance": 18.99,
+          "timestamp": "2026-12-24T00:32:43.284657"
+        },
+        {
+          "power": 25.4,
+          "speed": 3137,
+          "resistance": 20.53,
+          "timestamp": "2026-12-24T00:32:43.302115"
+        },
+        {
+          "power": 25.1,
+          "speed": 4047,
+          "resistance": 21.25,
+          "timestamp": "2026-12-24T00:32:43.319690"
+        },
+        {
+          "power": 28.4,
+          "speed": 3815,
+          "resistance": 20.13,
+          "timestamp": "2026-12-24T00:32:43.335584"
+        },
+        {
+          "power": 25.4,
+          "speed": 3808,
+          "resistance": 19.13,
+          "timestamp": "2026-12-24T00:32:43.350704"
+        },
+        {
+          "power": 26.3,
+          "speed": 3018,
+          "resistance": 19.75,
+          "timestamp": "2026-12-24T00:32:43.368355"
+        },
+        {
+          "power": 25.2,
+          "speed": 3741,
+          "resistance": 20.17,
+          "timestamp": "2026-12-24T00:32:43.387806"
+        },
+        {
+          "power": 28.3,
+          "speed": 3681,
+          "resistance": 20.5,
+          "timestamp": "2026-12-24T00:32:43.405628"
+        },
+        {
+          "power": 25.8,
+          "speed": 4339,
+          "resistance": 21.51,
+          "timestamp": "2026-12-24T00:32:43.423384"
+        },
+        {
+          "power": 24.6,
+          "speed": 3362,
+          "resistance": 19.66,
+          "timestamp": "2026-12-24T00:32:43.438508"
+        },
+        {
+          "power": 27.9,
+          "speed": 3231,
+          "resistance": 20.22,
+          "timestamp": "2026-12-24T00:32:43.456530"
+        },
+        {
+          "power": 23.6,
+          "speed": 3276,
+          "resistance": 21.49,
+          "timestamp": "2026-12-24T00:32:43.473121"
+        }
+      ]
+    },
+    {
+      "batch_number": 4,
+      "type": "bo",
+      "created_at": "2026-12-24T00:32:44.513081",
+      "points": [
+        {
+          "power": 11.4,
+          "speed": 1213,
+          "resistance": 2714.77,
+          "timestamp": "2026-12-24T00:32:44.529621"
+        },
+        {
+          "power": 26.9,
+          "speed": 2994,
+          "resistance": 21.13,
+          "timestamp": "2026-12-24T00:32:44.549960"
+        },
+        {
+          "power": 26.9,
+          "speed": 3913,
+          "resistance": 19.78,
+          "timestamp": "2026-12-24T00:32:44.570818"
+        },
+        {
+          "power": 28.1,
+          "speed": 3151,
+          "resistance": 20.93,
+          "timestamp": "2026-12-24T00:32:44.592421"
+        },
+        {
+          "power": 27.1,
+          "speed": 3985,
+          "resistance": 19.88,
+          "timestamp": "2026-12-24T00:32:44.607817"
+        },
+        {
+          "power": 25.7,
+          "speed": 3172,
+          "resistance": 20.06,
+          "timestamp": "2026-12-24T00:32:44.628595"
+        },
+        {
+          "power": 28.9,
+          "speed": 3519,
+          "resistance": 20.99,
+          "timestamp": "2026-12-24T00:32:44.645098"
+        },
+        {
+          "power": 25.5,
+          "speed": 3365,
+          "resistance": 18.56,
+          "timestamp": "2026-12-24T00:32:44.662478"
+        },
+        {
+          "power": 25.9,
+          "speed": 4062,
+          "resistance": 19.85,
+          "timestamp": "2026-12-24T00:32:44.681500"
+        },
+        {
+          "power": 24.7,
+          "speed": 3291,
+          "resistance": 19.82,
+          "timestamp": "2026-12-24T00:32:44.698101"
+        },
+        {
+          "power": 27.4,
+          "speed": 3970,
+          "resistance": 19.45,
+          "timestamp": "2026-12-24T00:32:44.716218"
+        },
+        {
+          "power": 24.2,
+          "speed": 3685,
+          "resistance": 20.3,
+          "timestamp": "2026-12-24T00:32:44.732365"
+        },
+        {
+          "power": 27.2,
+          "speed": 4124,
+          "resistance": 21.33,
+          "timestamp": "2026-12-24T00:32:44.749519"
+        },
+        {
+          "power": 28.5,
+          "speed": 3169,
+          "resistance": 20.11,
+          "timestamp": "2026-12-24T00:32:44.771875"
+        },
+        {
+          "power": 24.6,
+          "speed": 3252,
+          "resistance": 21.02,
+          "timestamp": "2026-12-24T00:32:44.790583"
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "power_threshold": 38.0,
+      "min_speed": 2200
+    }
+  ]
+}
