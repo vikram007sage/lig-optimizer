@@ -6,6 +6,12 @@ A researcher switching materials needs to decide whether to reuse previous laser
 
 Choose a batch of laser power and scan speed settings to test on a substrate. The notebook proposes settings and records resistance readings. The two included sessions and the benchmark are **simulated**. Physical trial savings and lab performance have yet to be established.
 
+## Try the model
+
+[Open the batch planner](https://lig-aryanrajak.vercel.app/#planner), load 15 simulated rows and fit the model. Or paste 2–60 non-confidential triples of power, scan speed and resistance. The [Python endpoint](api/plan.py) fits a Gaussian process to the submitted readings and uses expected improvement to propose three simulated points. The browser can download the result. Inputs are processed in memory.
+
+The model operates inside the example search space. It does not know equipment specifications or material hazards. Outputs are simulation candidates only.
+
 ## Does transfer help?
 
 Run `python matched.py` to regenerate [the paired experiments](data/paired_simulation.json). The Streamlit home screen lets you change the trial budget and target. The simulations compare two methods on 61% carbon, using identical 15-point initial designs and matched noise for 12 seeds. Transfer uses 60 prior simulations on 69% carbon. Those prior trials are outside the target substrate budget.

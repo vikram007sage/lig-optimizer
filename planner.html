@@ -1,0 +1,37 @@
+<section class="noprint" id="planner"><small>TRY THE PYTHON OPTIMIZER</small>
+<h2>Which settings would the model try next?</h2>
+<p>Start with a simulated batch or paste your own non-confidential readings. The server fits a Gaussian process to log resistance. Expected improvement balances areas with promising values against areas with less data.</p>
+<p class="caption">Simulation only. The model has no knowledge of your equipment, materials or operating limits. Do not use these candidates as machine instructions.</p>
+<label for="measure">One row per trial · power (5–50 W), scan speed (1,000–10,000 mm/min), resistance (positive Ω/sq)</label>
+<textarea id="measure" rows="6" style="width:100%;padding:12px;margin:12px 0;font:14px/1.5 monospace;box-sizing:border-box" placeholder="Enter 2–60 comma-separated rows"></textarea>
+<div class="row"><button id="loadData" class="btn">Load 15 simulated trials</button><button class="btn" id="plan">Fit &amp; propose three points</button></div>
+<p id="prediction" role="status"></p><a hidden id="outFile" download="candidates.csv">Download model candidates ↓</a>
+<details><summary>Read the model call</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">model = LIGOptimizer(base_noise=.05)
+model.fit(values)
+points = model.suggest_batch(n=3, constraints=rules)</pre><a href="https://github.com/vikram007sage/lig-optimizer/blob/main/api/plan.py">Open endpoint source ↗</a></details>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+ const el=id=>document.getElementById(id)
+ let epoch=0
+ const reset=()=>{epoch++;el('plan').disabled=false;el('prediction').textContent='';el('outFile').hidden=true}
+ el('measure').oninput=reset
+ el('loadData').onclick=()=>{reset();el('measure').value=runs[el('seed').selectedIndex].cold.slice(0,15).map(r=>r.join(',')).join('\n')}
+ el('plan').onclick=async()=>{
+  reset();const id=epoch
+  const values=el('measure').value.trim().split(/\r?\n/).map(x=>x.split(',').map(Number))
+  const out=el('prediction')
+  if(values.length<2||values.length>60||values.some(row=>row.length!==3||row.some(x=>!Number.isFinite(x)))){out.textContent='Use two to sixty rows with three numbers each.';return}
+  el('plan').disabled=true;out.textContent='Fitting the model…'
+  try{
+   const r=await fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)})
+   const x=await r.json()
+   if(id!==epoch)return
+   if(x.error){out.textContent=x.error;return}
+   out.textContent='Best input reading '+x.best+' Ω/sq. Simulated candidates (W, mm/min) · '+x.points.map(row=>row.join(', ')).join('   /   ')
+   el('outFile').href='data:text/csv;charset=utf-8,'+encodeURIComponent(['power_W,speed_mm_min',...x.points.map(row=>row.join(','))].join('\n'))
+   el('outFile').hidden=false
+  }catch(e){if(id===epoch)out.textContent='Model unavailable. Please try again.'}
+  finally{if(id===epoch)el('plan').disabled=false}
+ }
+})
+</script></section>
